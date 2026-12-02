@@ -1,0 +1,467 @@
+:root {
+  --ink: #10262e;
+  --paper: #f5f5e7;
+  --teal: #4dd6e3;
+  --orange: #ff8953;
+  --deep-teal: #006b7c;
+  --deep-orange: #a73f22;
+  --muted: #42585d;
+  --on-dark: #c7dadd;
+  --line: #c7d3cd;
+  --sand: #fdfdf4;
+  --mist: #e7efeb;
+  --radius: 1.25rem;
+  --gutter: clamp(1.125rem, 4vw, 3rem);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.35rem, 5.25vw, 4.75rem);
+  letter-spacing: -.052em;
+  font-weight: 750;
+}
+
+h2 {
+  font-size: clamp(1.95rem, 3.6vw, 3.25rem);
+  letter-spacing: -.045em;
+}
+
+h3 {
+  font-size: clamp(1.16rem, 1.85vw, 1.5rem);
+  letter-spacing: -.025em;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--deep-teal);
+  outline-offset: 4px;
+}
+
+.hero a:focus-visible, .site-footer a:focus-visible {
+  outline-color: var(--teal);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), 72rem);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(3rem, 6.3vw, 5.25rem);
+  scroll-margin-top: 1rem;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  top: .65rem;
+  left: var(--gutter);
+  transform: translateY(calc(-100% - 1rem));
+  padding: .625rem 1rem;
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: .5rem;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.header-layout, .footer-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-layout {
+  min-height: 4.75rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-radius: .25rem;
+}
+
+.brand img {
+  width: 212px;
+  height: auto;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(.25rem, 2vw, 1.5rem);
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: .55rem;
+  font-weight: 650;
+  text-decoration: none;
+  text-align: center;
+}
+
+.site-nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .7rem;
+  min-height: 48px;
+  padding: .5rem 1.2rem;
+  border-radius: 2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav .header-booking {
+  padding-inline: 1rem;
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.hero {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .94fr);
+  align-items: center;
+  gap: clamp(2rem, 4.2vw, 4.5rem);
+  padding-block: clamp(2.25rem, 4.6vw, 4rem);
+}
+
+.hero-date {
+  color: var(--on-dark);
+  font-weight: 650;
+  margin-bottom: 1.1rem;
+}
+
+.hero h1 {
+  max-width: 11em;
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--teal);
+}
+
+.hero-intro {
+  max-width: 31rem;
+  margin-block: 1.15rem 1.65rem;
+  color: var(--on-dark);
+  font-size: clamp(1.05rem, 1.65vw, 1.25rem);
+}
+
+.hero-button {
+  color: var(--ink);
+  background: var(--orange);
+}
+
+.hero-button:hover {
+  background: var(--paper);
+}
+
+.hero-photo, .ride-photo {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.hero-photo {
+  aspect-ratio: 1.11;
+  object-position: 50% 85%;
+  background: #294552;
+}
+
+.section-heading {
+  display: grid;
+  gap: .75rem;
+  margin-bottom: 1.65rem;
+}
+
+.section-heading p, .section-note {
+  max-width: 48rem;
+  color: var(--muted);
+}
+
+.section-note {
+  margin-top: 1.1rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.rental-card, .event-card {
+  padding: clamp(1.15rem, 3vw, 1.9rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--sand);
+}
+
+.rental-card {
+  border-top: 4px solid var(--deep-teal);
+}
+
+.rental-card-snowmobile {
+  border-top-color: var(--deep-orange);
+}
+
+.rental-card > :last-child {
+  color: var(--muted);
+}
+
+.rate, .deposit {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .08rem .6rem;
+}
+
+.rate {
+  margin-block: .7rem;
+}
+
+.rate strong, .deposit strong {
+  font-size: clamp(2.1rem, 5vw, 3.8rem);
+  line-height: 1.1;
+  letter-spacing: -.055em;
+  font-variant-numeric: tabular-nums;
+}
+
+.schedule {
+  background: var(--mist);
+}
+
+.event-card {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: clamp(.85rem, 2.6vw, 1.65rem);
+}
+
+.event-date {
+  align-self: start;
+  padding-right: clamp(.85rem, 2.6vw, 1.65rem);
+  border-right: 1px solid var(--line);
+  color: var(--deep-teal);
+  font-weight: 700;
+}
+
+.event-date strong {
+  display: block;
+  font-size: clamp(2.6rem, 4.2vw, 3.65rem);
+  line-height: 1;
+  letter-spacing: -.05em;
+}
+
+.event-card-trip .event-date {
+  color: var(--deep-orange);
+}
+
+.event-details p {
+  margin-top: .45rem;
+}
+
+.event-hours {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ride-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.ride-photo {
+  aspect-ratio: 1.31;
+  object-position: 50% 53%;
+  background: var(--mist);
+}
+
+.ride-copy {
+  margin-bottom: 0;
+}
+
+.booking {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(1.6rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.booking-status {
+  margin-block: 1rem .65rem;
+  color: var(--teal);
+  font-size: clamp(1.12rem, 2.25vw, 1.45rem);
+  font-weight: 700;
+}
+
+.booking-layout > div:first-child > p:last-child {
+  max-width: 33rem;
+  color: var(--on-dark);
+}
+
+.booking-terms {
+  padding: clamp(1.2rem, 3vw, 1.8rem);
+  border: 1px solid #59737b;
+  border-radius: var(--radius);
+  background: #1b363e;
+}
+
+.deposit {
+  margin-block: .75rem;
+}
+
+.deposit strong {
+  color: var(--orange);
+}
+
+.booking-terms > :last-child {
+  color: var(--on-dark);
+}
+
+.summer-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.summer-gallery img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--mist);
+  border-radius: .85rem;
+}
+
+.site-footer {
+  padding-block: 1.6rem;
+  border-top: 1px solid #36525a;
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.site-footer p, .footer-link {
+  color: var(--on-dark);
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: .2em;
+}
+
+@media (max-width: 760px) {
+  .header-layout {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0;
+    padding-top: .55rem;
+  }
+
+  .site-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: .1rem;
+    padding-block: .25rem .5rem;
+  }
+
+  .site-nav a {
+    padding-inline: .3rem;
+    font-size: .925rem;
+  }
+
+  .site-nav .header-booking {
+    padding-inline: .75rem;
+  }
+
+  .hero-layout, .card-grid, .ride-layout, .booking-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-layout {
+    gap: 1.5rem;
+  }
+
+  .hero-date {
+    margin-bottom: .75rem;
+  }
+
+  .hero-intro {
+    margin-block: 1rem 1.25rem;
+  }
+
+  .ride-photo {
+    grid-row: 2;
+  }
+
+  .summer-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .65rem;
+  }
+
+  .footer-layout {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .65rem;
+  }
+}

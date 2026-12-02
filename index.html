@@ -1,1147 +1,148 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Каяк.НСК — Прокат каяков на Обском море</title>
-    <meta name="description" content="Прокат каяков на пляже Звезда, Обское море, Новосибирск. Одноместные и двухместные каяки, прокат на день, закатный тур к острову Тань-Вань. Онлайн-запись.">
-    <meta property="og:title" content="Каяк.НСК — Прокат каяков, Обское море">
-    <meta property="og:description" content="Прокат каяков на пляже Звезда, Обское море, Новосибирск">
-    <meta property="og:type" content="website">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-
-/* ===== RESET & BASE ===== */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-:root {
-    --navy:        #0a1628;
-    --navy-mid:    #0d2137;
-    --navy-light:  #1a3a5c;
-    --teal:        #00b4d8;
-    --teal-dark:   #0096b4;
-    --orange:      #f97316;
-    --orange-dark: #ea6c0a;
-    --white:       #ffffff;
-    --light-blue:  #e0f2fe;
-    --text-muted:  rgba(224,242,254,0.6);
-    --border:      rgba(0,180,216,0.2);
-    --glass:       rgba(255,255,255,0.04);
-    --glass-b:     rgba(255,255,255,0.09);
-    --shadow:      0 20px 60px rgba(0,0,0,0.35);
-    --radius:      16px;
-    --radius-sm:   10px;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-    font-family: 'Open Sans', sans-serif;
-    background: var(--navy);
-    color: var(--light-blue);
-    line-height: 1.65;
-    overflow-x: hidden;
-}
-
-h1,h2,h3,h4 { font-family: 'Montserrat', sans-serif; line-height: 1.15; }
-a { text-decoration: none; color: inherit; }
-img { max-width: 100%; height: auto; display: block; }
-
-.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-section { padding: 100px 0; }
-
-/* scrollbar */
-::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: var(--navy); }
-::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
-
-/* ===== TYPOGRAPHY HELPERS ===== */
-.section-label {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 12px; font-weight: 600;
-    letter-spacing: 2.5px; text-transform: uppercase;
-    color: var(--teal); margin-bottom: 14px;
-}
-.section-label::before {
-    content: ''; width: 24px; height: 2px;
-    background: var(--teal); flex-shrink: 0;
-}
-.section-label.centered::before { display: none; }
-
-.section-title {
-    font-size: clamp(28px, 4vw, 44px);
-    font-weight: 800; color: var(--white); margin-bottom: 16px;
-}
-.section-title span { color: var(--teal); }
-
-.section-desc {
-    font-size: 17px; color: var(--text-muted); max-width: 540px; line-height: 1.75;
-}
-
-/* ===== BUTTONS ===== */
-.btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 14px 30px; border-radius: 50px;
-    font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 15px;
-    cursor: pointer; border: none; transition: all .3s ease; text-decoration: none;
-}
-.btn-primary {
-    background: linear-gradient(135deg, var(--teal), var(--teal-dark));
-    color: var(--white);
-    box-shadow: 0 4px 20px rgba(0,180,216,.4);
-}
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,180,216,.55); }
-
-.btn-orange {
-    background: linear-gradient(135deg, var(--orange), var(--orange-dark));
-    color: var(--white);
-    box-shadow: 0 4px 20px rgba(249,115,22,.4);
-}
-.btn-orange:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(249,115,22,.55); }
-
-.btn-outline {
-    background: transparent; color: var(--white);
-    border: 2px solid rgba(255,255,255,.35);
-}
-.btn-outline:hover { background: rgba(255,255,255,.08); border-color: var(--white); }
-
-/* ===== NAVBAR ===== */
-nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    padding: 22px 0; transition: all .35s ease;
-}
-nav.scrolled {
-    background: rgba(10,22,40,.96);
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    padding: 14px 0;
-    box-shadow: 0 4px 32px rgba(0,0,0,.35);
-}
-.nav-inner {
-    display: flex; align-items: center;
-    justify-content: space-between; gap: 24px;
-}
-.nav-logo {
-    display: flex; align-items: center;
-}
-.nav-logo img {
-    height: 48px; width: 48px;
-    object-fit: cover; border-radius: 50%;
-    box-shadow: 0 2px 12px rgba(0,180,216,.35);
-    transition: transform .3s ease;
-}
-.nav-logo img:hover { transform: scale(1.08); }
-.nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
-.nav-links a {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 500; font-size: 14px;
-    color: rgba(255,255,255,.8); transition: color .2s;
-}
-.nav-links a:hover { color: var(--teal); }
-.nav-cta { margin-left: 8px; }
-
-/* hamburger */
-.hamburger {
-    display: none; flex-direction: column; gap: 5px;
-    cursor: pointer; padding: 4px;
-}
-.hamburger span {
-    display: block; width: 26px; height: 2px;
-    background: var(--white); border-radius: 2px; transition: all .3s;
-}
-
-/* mobile nav */
-.mobile-nav {
-    display: none;
-    position: fixed; inset: 0;
-    background: rgba(10,22,40,.98);
-    backdrop-filter: blur(20px);
-    z-index: 99;
-    flex-direction: column; align-items: center;
-    justify-content: center; gap: 36px;
-}
-.mobile-nav.open { display: flex; }
-.mobile-nav a {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 700; font-size: 26px;
-    color: var(--white); transition: color .2s;
-}
-.mobile-nav a:hover { color: var(--teal); }
-.mobile-close {
-    position: absolute; top: 24px; right: 24px;
-    font-size: 30px; cursor: pointer;
-    color: var(--white); background: none; border: none; line-height: 1;
-}
-
-/* ===== HERO ===== */
-#hero {
-    position: relative; height: 100vh; min-height: 640px;
-    display: flex; align-items: center;
-    overflow: hidden; padding: 0;
-}
-.hero-bg {
-    position: absolute; inset: 0; overflow: hidden;
-}
-.hero-slide {
-    position: absolute; inset: 0;
-    background-size: cover; background-position: center 35%;
-    opacity: 0; transition: opacity 1.5s ease;
-}
-.hero-slide.active { opacity: 1; }
-.hero-overlay {
-    position: absolute; inset: 0;
-    background: linear-gradient(
-        120deg,
-        rgba(10,22,40,.90) 0%,
-        rgba(10,22,40,.65) 55%,
-        rgba(10,22,40,.30) 100%
-    );
-}
-.hero-content { position: relative; z-index: 2; max-width: 680px; }
-
-.hero-badge {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: rgba(0,180,216,.12);
-    border: 1px solid rgba(0,180,216,.3);
-    border-radius: 50px; padding: 8px 20px;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 13px; font-weight: 600;
-    color: var(--teal); margin-bottom: 28px;
-    backdrop-filter: blur(10px);
-}
-.hero-badge-dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: #4ade80;
-    animation: glow 2s infinite;
-}
-@keyframes glow {
-    0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(74,222,128,.4); }
-    50%      { opacity: .6; box-shadow: 0 0 0 6px rgba(74,222,128,0); }
-}
-
-.hero-title {
-    font-size: clamp(36px, 6vw, 72px);
-    font-weight: 800; color: var(--white);
-    line-height: 1.08; margin-bottom: 22px;
-    text-shadow: 0 2px 24px rgba(0,0,0,.35);
-}
-.hero-title span { color: var(--teal); }
-
-.hero-sub {
-    font-size: clamp(15px, 2.2vw, 19px);
-    color: rgba(255,255,255,.85);
-    margin-bottom: 40px; line-height: 1.65; max-width: 500px;
-}
-.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
-
-/* hero stats */
-.hero-stats {
-    position: absolute; bottom: 48px; left: 0; right: 0; z-index: 2;
-}
-.hero-stats-row { display: flex; gap: 48px; justify-content: center; }
-.hero-stat-val {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 800; font-size: 34px;
-    color: var(--white); line-height: 1;
-}
-.hero-stat-lbl {
-    font-size: 13px; color: rgba(255,255,255,.55); margin-top: 5px;
-}
-
-/* scroll cue */
-.scroll-cue {
-    position: absolute; bottom: 38px; right: 28px;
-    display: flex; flex-direction: column; align-items: center; gap: 8px;
-    z-index: 2; cursor: pointer;
-}
-.scroll-cue span {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 10px; font-weight: 600;
-    letter-spacing: 2px; text-transform: uppercase;
-    color: rgba(255,255,255,.4);
-    writing-mode: vertical-lr;
-}
-.scroll-line {
-    width: 1px; height: 56px;
-    background: linear-gradient(to bottom, rgba(255,255,255,.5), transparent);
-    animation: scrollAnim 2.2s infinite;
-}
-@keyframes scrollAnim {
-    0%   { transform: scaleY(0); transform-origin: top; }
-    49%  { transform: scaleY(1); transform-origin: top; }
-    50%  { transform-origin: bottom; }
-    100% { transform: scaleY(0); transform-origin: bottom; }
-}
-
-/* ===== ABOUT ===== */
-#about { background: var(--navy-mid); }
-
-.about-grid {
-    display: grid; grid-template-columns: 1fr 1fr;
-    gap: 80px; align-items: center;
-}
-.about-images { position: relative; }
-.about-img-main {
-    border-radius: var(--radius); overflow: hidden;
-    box-shadow: var(--shadow); aspect-ratio: 4/3;
-}
-.about-img-main img {
-    width: 100%; height: 100%; object-fit: cover;
-    transition: transform .5s ease;
-}
-.about-img-main:hover img { transform: scale(1.04); }
-
-.about-img-float {
-    position: absolute; bottom: -28px; right: -28px;
-    width: 210px; border-radius: var(--radius-sm);
-    overflow: hidden; box-shadow: var(--shadow);
-    border: 4px solid var(--navy-mid); aspect-ratio: 4/3;
-}
-.about-img-float img { width: 100%; height: 100%; object-fit: cover; }
-
-.about-tag {
-    position: absolute; top: -18px; left: -18px;
-    background: var(--orange); color: var(--white);
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 700; font-size: 13px;
-    padding: 12px 18px; border-radius: var(--radius-sm);
-    box-shadow: 0 8px 24px rgba(249,115,22,.4);
-    line-height: 1.4; text-align: center;
-}
-
-.about-features {
-    display: grid; grid-template-columns: 1fr 1fr;
-    gap: 14px; margin-top: 32px;
-}
-.about-feat {
-    display: flex; align-items: flex-start; gap: 12px;
-    padding: 16px;
-    background: var(--glass); border: 1px solid var(--glass-b);
-    border-radius: var(--radius-sm);
-}
-.feat-ico { font-size: 22px; line-height: 1; flex-shrink: 0; margin-top: 2px; }
-.feat-body strong {
-    display: block; font-family: 'Montserrat', sans-serif;
-    font-weight: 600; font-size: 14px; color: var(--white); margin-bottom: 2px;
-}
-.feat-body span { font-size: 13px; color: var(--text-muted); }
-
-/* ===== PRICING ===== */
-#pricing { background: var(--navy); }
-
-.pricing-hd { text-align: center; margin-bottom: 60px; }
-.pricing-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
-
-.price-card {
-    background: var(--navy-mid);
-    border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 36px;
-    position: relative; transition: all .3s ease; overflow: hidden;
-    flex: 0 1 calc(33.333% - 16px);
-    display: flex; flex-direction: column;
-}
-.price-card::after {
-    content: ''; position: absolute;
-    top: 0; left: 0; right: 0; height: 3px;
-    background: linear-gradient(90deg, var(--teal), var(--teal-dark));
-    opacity: 0; transition: opacity .3s;
-}
-.price-card:hover { transform: translateY(-8px); border-color: var(--teal); box-shadow: 0 20px 60px rgba(0,180,216,.15); }
-.price-card:hover::after { opacity: 1; }
-
-.price-card.featured {
-    background: linear-gradient(155deg, #0e2d44, #0d3858);
-    border-color: var(--teal);
-}
-.price-card.featured::after { opacity: 1; }
-
-.feat-badge {
-    position: absolute; top: 20px; right: 20px;
-    background: var(--teal); color: var(--white);
-    font-family: 'Montserrat', sans-serif;
-    font-size: 11px; font-weight: 700;
-    letter-spacing: 1px; text-transform: uppercase;
-    padding: 4px 12px; border-radius: 50px;
-}
-.price-ico { font-size: 50px; margin-bottom: 20px; display: block; }
-.price-name {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 700; font-size: 20px;
-    color: var(--white); margin-bottom: 8px;
-}
-.price-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 28px; line-height: 1.5; }
-
-.price-amt { display: flex; align-items: baseline; gap: 6px; margin-bottom: 28px; }
-.price-num {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 800; font-size: 50px;
-    color: var(--white); line-height: 1;
-}
-.price-cur { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 600; color: var(--text-muted); }
-.price-per { font-size: 14px; color: var(--text-muted); }
-
-.price-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
-.price-list li {
-    display: flex; align-items: center; gap: 10px;
-    font-size: 14px; color: rgba(224,242,254,.78);
-}
-.price-list li::before { content: '✓'; color: var(--teal); font-weight: 700; flex-shrink: 0; }
-.price-btn { width: 100%; justify-content: center; margin-top: auto; }
-
-/* ===== GALLERY ===== */
-#gallery { background: var(--navy-mid); padding: 80px 0; }
-
-.gallery-hd { text-align: center; margin-bottom: 48px; }
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(12,1fr);
-    gap: 10px;
-}
-.g-item { overflow: hidden; border-radius: var(--radius-sm); cursor: pointer; }
-.g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-.g-item:hover img { transform: scale(1.06); }
-
-.g-item:nth-child(1) { grid-column: span 7; grid-row: span 2; min-height: 320px; }
-.g-item:nth-child(2) { grid-column: span 5; min-height: 155px; }
-.g-item:nth-child(3) { grid-column: span 5; min-height: 155px; }
-.g-item:nth-child(4) { grid-column: span 4; min-height: 200px; }
-.g-item:nth-child(5) { grid-column: span 4; min-height: 200px; }
-.g-item:nth-child(6) { grid-column: span 4; min-height: 200px; }
-
-/* ===== LOCATION ===== */
-#location { background: var(--navy); }
-
-.location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-
-.loc-card {
-    display: flex; align-items: flex-start; gap: 16px;
-    padding: 20px;
-    background: var(--glass); border: 1px solid var(--glass-b);
-    border-radius: var(--radius-sm); margin-bottom: 14px;
-}
-.loc-ico { font-size: 24px; flex-shrink: 0; margin-top: 2px; line-height: 1; }
-.loc-body strong {
-    display: block; font-family: 'Montserrat', sans-serif;
-    font-weight: 600; font-size: 15px;
-    color: var(--white); margin-bottom: 4px;
-}
-.loc-body span { font-size: 14px; color: var(--text-muted); line-height: 1.55; }
-
-.map-wrap {
-    border-radius: var(--radius); overflow: hidden;
-    box-shadow: var(--shadow); border: 1px solid var(--border);
-}
-.map-wrap iframe { display: block; width: 100%; height: 380px; border: none; }
-
-.map-links { display: flex; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
-.map-link-btn {
-    flex: 1; min-width: 140px; text-align: center;
-    padding: 13px 16px;
-    background: var(--glass); border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 13px;
-    color: var(--teal); transition: all .25s;
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-}
-.map-link-btn:hover {
-    background: rgba(0,180,216,.10); border-color: var(--teal);
-    transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,180,216,.15);
-}
-
-/* ===== BOOKING ===== */
-#booking { background: var(--navy-mid); position: relative; overflow: hidden; }
-#booking::before {
-    content: ''; position: absolute;
-    top: -250px; right: -250px;
-    width: 700px; height: 700px;
-    background: radial-gradient(circle, rgba(0,180,216,.07) 0%, transparent 65%);
-    pointer-events: none;
-}
-
-.booking-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; align-items: start; }
-
-.booking-steps { display: flex; flex-direction: column; gap: 24px; margin-top: 36px; }
-.b-step { display: flex; align-items: flex-start; gap: 16px; }
-.step-n {
-    width: 36px; height: 36px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--teal), var(--teal-dark));
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px;
-    color: var(--white); flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(0,180,216,.35);
-}
-.step-body strong {
-    display: block; font-family: 'Montserrat', sans-serif;
-    font-weight: 600; font-size: 15px; color: var(--white); margin-bottom: 4px;
-}
-.step-body span { font-size: 14px; color: var(--text-muted); }
-
-/* ===== SETMORE WIDGET ===== */
-.setmore-wrap {
-    background: var(--navy);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: var(--shadow);
-}
-.setmore-header {
-    padding: 18px 24px;
-    border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; gap: 12px;
-    background: var(--navy-mid);
-}
-.setmore-header-dot {
-    width: 10px; height: 10px; border-radius: 50%;
-    background: var(--teal);
-    box-shadow: 0 0 8px rgba(0,180,216,.6);
-    animation: glow 2s infinite; flex-shrink: 0;
-}
-.setmore-header-text {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 700; font-size: 15px; color: var(--white);
-}
-.setmore-iframe {
-    width: 100%; height: 640px;
-    border: none; display: block;
-    background: #fff;
-}
-.setmore-btn-direct {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: linear-gradient(135deg, var(--teal), var(--teal-dark));
-    color: var(--white);
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 700; font-size: 15px;
-    padding: 14px 28px; border-radius: 50px;
-    box-shadow: 0 8px 24px rgba(0,180,216,.35);
-    transition: all .3s;
-}
-.setmore-btn-direct:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 32px rgba(0,180,216,.5);
-    color: var(--white);
-}
-
-/* ===== CONTACT ===== */
-#contact { background: var(--navy); padding: 80px 0; }
-
-.contact-hd { text-align: center; margin-bottom: 48px; }
-.contact-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
-
-.c-card {
-    background: var(--navy-mid); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 36px 28px;
-    text-align: center; transition: all .3s; display: block;
-}
-.c-card:hover {
-    transform: translateY(-6px); border-color: var(--teal);
-    box-shadow: 0 16px 48px rgba(0,180,216,.15);
-}
-.c-ico { font-size: 42px; margin-bottom: 16px; display: block; }
-.c-name {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 700; font-size: 17px;
-    color: var(--white); margin-bottom: 6px;
-}
-.c-val { font-size: 14px; color: var(--teal); font-weight: 500; }
-
-/* ===== FOOTER ===== */
-footer {
-    background: rgba(0,0,0,.25);
-    border-top: 1px solid var(--border);
-    padding: 30px 0;
-}
-.footer-inner {
-    display: flex; align-items: center;
-    justify-content: space-between; gap: 20px; flex-wrap: wrap;
-}
-.footer-logo { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 18px; color: var(--white); }
-.footer-logo span { color: var(--teal); }
-.footer-season { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(224,242,254,.45); }
-.s-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; animation: glow 2s infinite; }
-.footer-copy { font-size: 13px; color: rgba(224,242,254,.35); }
-
-/* ===== RESPONSIVE ===== */
-@media (max-width: 1024px) {
-    .price-card { flex: 0 1 calc(50% - 12px); }
-    .about-grid { gap: 48px; }
-}
-
-@media (max-width: 768px) {
-    section { padding: 72px 0; }
-    nav { padding: 16px 0; }
-    .nav-links, .nav-cta { display: none; }
-    .hamburger { display: flex; }
-
-    .hero-stats-row { gap: 28px; }
-    .hero-stat-val { font-size: 26px; }
-
-    .about-grid { grid-template-columns: 1fr; }
-    .about-img-float { right: -10px; bottom: -10px; width: 150px; }
-
-    .price-card { flex: 0 1 100%; }
-
-    .g-item:nth-child(1) { grid-column: span 12; grid-row: span 1; min-height: 240px; }
-    .g-item:nth-child(2), .g-item:nth-child(3) { grid-column: span 6; }
-    .g-item:nth-child(4), .g-item:nth-child(5), .g-item:nth-child(6) { grid-column: span 4; }
-
-    .location-grid { grid-template-columns: 1fr; }
-    .booking-grid { grid-template-columns: 1fr; gap: 40px; }
-    .form-row { grid-template-columns: 1fr; }
-    .form-wrap { padding: 28px 20px; }
-    .contact-grid { grid-template-columns: 1fr; }
-    .footer-inner { flex-direction: column; text-align: center; }
-    .scroll-cue { display: none; }
-    .modal { padding: 36px 24px; }
-}
-
-@media (max-width: 480px) {
-    .hero-title { font-size: 32px; }
-    .hero-actions { flex-direction: column; }
-    .hero-stats-row { flex-wrap: wrap; gap: 20px; }
-    .about-features { grid-template-columns: 1fr; }
-    .g-item:nth-child(4), .g-item:nth-child(5) { grid-column: span 6; }
-    .g-item:nth-child(6) { display: none; }
-}
-
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wake &amp; Track — зимний прокат на Обском море</title>
+  <meta name="description" content="Прокат мотосноубордов и снегоходов в Новосибирске. Старт 15 декабря у яхт-клуба «Чкаловец», выезд в парк отдыха «Звезда» 19 декабря.">
+  <meta property="og:title" content="Wake &amp; Track — прокат на Обском море">
+  <meta property="og:description" content="Зимой — мотосноуборды и снегоходы. Летом — каяки, сапы и лодки.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/avatar.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<!-- ===== NAVBAR ===== -->
-<nav id="navbar">
-  <div class="container">
-    <div class="nav-inner">
-      <a href="#hero" class="nav-logo">
-        <img src="logo.png" alt="Каяк.НСК" draggable="false">
+  <a class="skip-link" href="#content">К содержанию</a>
+  <header class="site-header">
+    <div class="wrap header-layout">
+      <a class="brand" href="#hero" aria-label="Wake &amp; Track — к началу страницы">
+        <img src="assets/logo-light.svg" alt="" width="464" height="96" fetchpriority="high">
       </a>
-      <ul class="nav-links">
-        <li><a href="#about">О нас</a></li>
-        <li><a href="#pricing">Цены</a></li>
-        <li><a href="#gallery">Галерея</a></li>
-        <li><a href="#location">Как добраться</a></li>
-        <li><a href="#booking">Бронирование</a></li>
-        <li><a href="#contact">Контакты</a></li>
-      </ul>
-      <a href="#booking" class="btn btn-primary nav-cta">Забронировать</a>
-      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
-        <span></span><span></span><span></span>
-      </div>
+      <nav class="site-nav" aria-label="Разделы сайта">
+        <a href="#pricing">Техника</a>
+        <a href="#location">Даты и места</a>
+        <a href="#gallery">Летом</a>
+        <a class="button header-booking" href="#booking">Запись</a>
+      </nav>
     </div>
-  </div>
-</nav>
+  </header>
 
-<!-- Mobile nav -->
-<div class="mobile-nav" id="mobileNav">
-  <button class="mobile-close" onclick="toggleMenu()">✕</button>
-  <a href="#about"     onclick="toggleMenu()">О нас</a>
-  <a href="#pricing"   onclick="toggleMenu()">Цены</a>
-  <a href="#gallery"   onclick="toggleMenu()">Галерея</a>
-  <a href="#location"  onclick="toggleMenu()">Как добраться</a>
-  <a href="#booking"   onclick="toggleMenu()">Бронирование</a>
-  <a href="#contact"   onclick="toggleMenu()">Контакты</a>
-  <a href="#booking" class="btn btn-primary" onclick="toggleMenu()">Забронировать</a>
-</div>
-
-<!-- ===== HERO ===== -->
-<section id="hero">
-  <div class="hero-bg" id="heroBg">
-    <div class="hero-slide active" style="background-image:url('photo/IMG_20250731_101432.webp')"></div>
-    <div class="hero-slide" data-bg="photo/IMG_20250802_115216.webp"></div>
-    <div class="hero-slide" data-bg="photo/IMG_20250810_150049.webp"></div>
-    <div class="hero-slide" data-bg="photo/IMG_20250730_204350.webp"></div>
-    <div class="hero-slide" data-bg="photo/IMG_20250802_115811.webp"></div>
-    <div class="hero-slide" data-bg="photo/IMG_20250822_174803.webp"></div>
-  </div>
-  <div class="hero-overlay"></div>
-  <div class="container">
-    <div class="hero-content">
-      <div class="hero-badge">
-        <div class="hero-badge-dot"></div>
-        Сезон открыт · 1 июня — 31 августа 2026
+  <main id="content" tabindex="-1">
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <p class="hero-date">Новосибирск · Старт 15 декабря</p>
+          <h1 id="hero-title">Зимний прокат <span>на Обском море</span></h1>
+          <p class="hero-intro">Мотосноуборды и снегоходы. Самостоятельная езда после инструктажа.</p>
+          <a class="button hero-button" href="#location">Смотреть даты <span aria-hidden="true">↓</span></a>
+        </div>
+        <img class="hero-photo" src="photo/winter-373-960.webp"
+             srcset="photo/winter-373-600.webp 600w, photo/winter-373-960.webp 960w"
+             sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1280px) 44vw, 545px"
+             alt="Человек за рулём снегохода на заснеженном берегу"
+             width="960" height="1280" fetchpriority="high" decoding="async">
       </div>
-      <h1 class="hero-title">
-        Прокат каяков<br>на <span>Обском море</span>
-      </h1>
-      <p class="hero-sub">
-        Каяки на пляже Звезда, Новосибирск.<br>
-        Жилеты, вёсла и защитный чехол — всё включено.
-      </p>
-      <div class="hero-actions">
-        <a href="#booking" class="btn btn-primary">Забронировать прокат</a>
-        <a href="#pricing"  class="btn btn-outline">Посмотреть цены</a>
-      </div>
-    </div>
-  </div>
+    </section>
 
-  <div class="hero-stats">
-    <div class="container">
-      <div class="hero-stats-row">
+    <section class="wrap section" id="pricing" aria-labelledby="pricing-title">
+      <div class="section-heading">
+        <h2 id="pricing-title">Техника и цены</h2>
+        <p>Минимальная длительность проката — 1 час.</p>
+      </div>
+      <div class="card-grid">
+        <article class="rental-card">
+          <h3>Мотосноуборд</h3>
+          <p class="rate"><strong>3&nbsp;000&nbsp;₽</strong> <span>за час</span></p>
+          <p>В парке 5 мотосноубордов</p>
+        </article>
+        <article class="rental-card rental-card-snowmobile">
+          <h3>Снегоход</h3>
+          <p class="rate"><strong>6&nbsp;000&nbsp;₽</strong> <span>за час</span></p>
+          <p>В парке 3 снегохода</p>
+        </article>
+      </div>
+      <p class="section-note">Доступность на конкретное время зависит от распределения техники по площадкам.</p>
+    </section>
+
+    <section class="schedule section" id="location" aria-labelledby="schedule-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="schedule-title">Даты и места</h2>
+          <p>Декабрь 2026 · Время по Новосибирску</p>
+        </div>
+        <div class="card-grid">
+          <article class="event-card">
+            <time class="event-date" datetime="2026-12-15"><strong>15</strong> декабря</time>
+            <div class="event-details">
+              <h3>У&nbsp;яхт&#8209;клуба «Чкаловец»</h3>
+              <p>Новосибирск, ул.&nbsp;Русская,&nbsp;42Б</p>
+              <p class="event-hours">11:00–21:00</p>
+            </div>
+          </article>
+          <article class="event-card event-card-trip">
+            <time class="event-date" datetime="2026-12-19"><strong>19</strong> декабря</time>
+            <div class="event-details">
+              <h3>Парк отдыха «Звезда»</h3>
+              <p>Встречаемся у главного входа рядом с администрацией. Можно кататься также по лесу парка.</p>
+              <p class="event-hours">11:00–21:00</p>
+            </div>
+          </article>
+        </div>
+        <p class="section-note">График предварительный и может измениться. Следующие даты выездов сообщим отдельно.</p>
+      </div>
+    </section>
+
+    <section class="wrap section ride-layout" id="about" aria-labelledby="ride-title">
+      <img class="ride-photo" src="photo/winter-342-800.webp" alt="Снегоход на снегу на фоне заката"
+           width="800" height="1000" loading="lazy" decoding="async">
+      <div class="section-heading ride-copy">
+        <h2 id="ride-title">Как проходит прокат</h2>
+        <p>После инструктажа вы управляете техникой самостоятельно. Можно выбрать свободный маршрут по Обскому морю.</p>
+        <p>Детали поездки уточним при звонке и инструктаже.</p>
+      </div>
+    </section>
+
+    <section class="section booking" id="booking" aria-labelledby="booking-title">
+      <div class="wrap booking-layout">
         <div>
-          <div class="hero-stat-val">5+</div>
-          <div class="hero-stat-lbl">каяков в парке</div>
+          <h2 id="booking-title">Зимняя запись</h2>
+          <p class="booking-status" id="booking-entry">Онлайн-запись на зимний прокат готовится</p>
+          <p>Когда запись откроется, выберите технику и время в Setmore и оставьте имя и телефон. Мы закрепим бронь за вами и позвоним по указанному номеру, чтобы уточнить детали поездки.</p>
         </div>
-        <div>
-          <div class="hero-stat-val">1000₽</div>
-          <div class="hero-stat-lbl">прокат от</div>
-        </div>
-        <div>
-          <div class="hero-stat-val">100%</div>
-          <div class="hero-stat-lbl">безопасность</div>
-        </div>
-        <div>
-          <div class="hero-stat-val">12-21</div>
-          <div class="hero-stat-lbl">ежедн. режим</div>
+        <div class="booking-terms">
+          <h3>Предоплата при онлайн-записи</h3>
+          <p class="deposit"><strong>500&nbsp;₽</strong> <span>переводом по номеру телефона</span></p>
+          <p>При отмене за сутки до поездки возвращаем предоплату.</p>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <div class="scroll-cue" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
-    <div class="scroll-line"></div>
-    <span>Скролл</span>
-  </div>
-</section>
-
-<!-- ===== ABOUT ===== -->
-<section id="about">
-  <div class="container">
-    <div class="about-grid">
-
-      <!-- Images -->
-      <div class="about-images">
-        <div class="about-img-main">
-          <img src="photo/IMG_20250802_115216.webp" alt="Прокат каяков — двухместный каяк на воде" loading="lazy" decoding="async">
-        </div>
-        <div class="about-img-float">
-          <img src="photo/IMG_20250810_150049.webp" alt="Каяк на пляже Звезда" loading="lazy" decoding="async">
-        </div>
-        <div class="about-tag">📍 Обское море<br>Пляж Звезда</div>
+    <section class="wrap section" id="gallery" aria-labelledby="summer-title">
+      <div class="section-heading">
+        <h2 id="summer-title">Прокат летом</h2>
+        <p>Каяки, сапборды (сапы) и лодки на Обском море. График и цены следующего сезона сообщим отдельно.</p>
       </div>
+      <div class="summer-gallery">
+        <img src="photo/IMG_20250731_101432.webp" alt="Закат на Обском море с каяком" width="1600" height="1199" loading="lazy" decoding="async">
+        <img src="photo/IMG_20250802_115216.webp" alt="Двухместный каяк на воде" width="1600" height="1200" loading="lazy" decoding="async">
+        <img src="photo/IMG_20250810_150049.webp" alt="Каяк на пляже «Звезда»" width="1600" height="1200" loading="lazy" decoding="async">
+        <img src="photo/IMG_20250730_204350.webp" alt="Каяки летнего проката" width="1600" height="1200" loading="lazy" decoding="async">
+        <img src="photo/IMG_20250802_115811.webp" alt="Каяки на воде" width="1600" height="1200" loading="lazy" decoding="async">
+        <img src="photo/IMG_20250822_174803.webp" alt="Вид на Обское море" width="1600" height="1200" loading="lazy" decoding="async">
+      </div>
+    </section>
+  </main>
 
-      <!-- Text -->
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-layout">
       <div>
-        <div class="section-label">О нас</div>
-        <h2 class="section-title">Твой отдых<br>на <span>воде</span></h2>
-        <p class="section-desc">
-          Мы предоставляем качественный прокат каяков на пляже Звезда, Обское море.
-          Всё снаряжение готово — просто приходи и греби. Идеально для пар, компаний и соло-приключений.
-        </p>
-        <div class="about-features">
-          <div class="about-feat">
-            <span class="feat-ico">🛟</span>
-            <div class="feat-body">
-              <strong>Безопасность</strong>
-              <span>Спасательный жилет каждому</span>
-            </div>
-          </div>
-          <div class="about-feat">
-            <span class="feat-ico">🎒</span>
-            <div class="feat-body">
-              <strong>Всё включено</strong>
-              <span>Жилет, весло, герм. чехол, вода</span>
-            </div>
-          </div>
-          <div class="about-feat">
-            <span class="feat-ico">🌊</span>
-            <div class="feat-body">
-              <strong>Обское море</strong>
-              <span>Чистая вода и красивые виды</span>
-            </div>
-          </div>
-          <div class="about-feat">
-            <span class="feat-ico">💳</span>
-            <div class="feat-body">
-              <strong>Наличные и СБП</strong>
-              <span>Удобная оплата на месте</span>
-            </div>
-          </div>
-        </div>
+        <a class="brand" href="#hero" aria-label="Wake &amp; Track — к началу страницы">
+          <img src="assets/logo-dark.svg" alt="" width="464" height="96" loading="lazy" decoding="async">
+        </a>
+        <p>Прокат на Обском море</p>
       </div>
-
+      <a class="footer-link" href="https://t.me/kayak_nsk">Telegram летнего проката</a>
     </div>
-  </div>
-</section>
-
-<!-- ===== PRICING ===== -->
-<section id="pricing">
-  <div class="container">
-    <div class="pricing-hd">
-      <div class="section-label centered">Наши тарифы</div>
-      <h2 class="section-title">Цены и <span>услуги</span></h2>
-      <p class="section-desc" style="margin:0 auto">
-        В стоимость включено всё необходимое снаряжение. Оплата наличными или СБП.
-      </p>
-    </div>
-
-    <div class="pricing-grid">
-
-      <!-- Одноместный каяк (час) -->
-      <div class="price-card">
-        <span class="price-ico">🚣</span>
-        <div class="price-name">Одноместный каяк</div>
-        <div class="price-desc">Для соло-прогулок и любителей активного отдыха</div>
-        <div class="price-amt">
-          <span class="price-num">1 000</span>
-          <span class="price-cur">₽</span>
-          <span class="price-per">/ час</span>
-        </div>
-        <ul class="price-list">
-          <li>Спасательный жилет</li>
-          <li>Весло в комплекте</li>
-          <li>Герметичный чехол</li>
-          <li>Вода на борт</li>
-          <li>Инструктаж</li>
-        </ul>
-        <a href="#booking" class="btn btn-outline price-btn">Забронировать</a>
-      </div>
-
-      <!-- Двухместный каяк (час) -->
-      <div class="price-card featured">
-        <div class="feat-badge">Популярный</div>
-        <span class="price-ico">🛶</span>
-        <div class="price-name">Двухместный каяк</div>
-        <div class="price-desc">Для пар и друзей — вместе интереснее!</div>
-        <div class="price-amt">
-          <span class="price-num">1 500</span>
-          <span class="price-cur">₽</span>
-          <span class="price-per">/ час</span>
-        </div>
-        <ul class="price-list">
-          <li>2 спасательных жилета</li>
-          <li>2 весла в комплекте</li>
-          <li>Герметичный чехол</li>
-          <li>Вода на борт</li>
-          <li>Средство от насекомых</li>
-        </ul>
-        <a href="#booking" class="btn btn-primary price-btn">Забронировать</a>
-      </div>
-
-      <!-- Закат на острове Тань-Вань -->
-      <div class="price-card">
-        <span class="price-ico">🌅</span>
-        <div class="price-name">Закат на острове Тань-Вань</div>
-        <div class="price-desc">Вечерний маршрут к острову на закате — самое атмосферное время</div>
-        <div class="price-amt">
-          <span class="price-num">3 500</span>
-          <span class="price-cur">₽</span>
-          <span class="price-per">/ тур</span>
-        </div>
-        <ul class="price-list">
-          <li>Маршрут к острову Тань-Вань</li>
-          <li>Полный комплект снаряжения</li>
-          <li>Лучшие виды заката</li>
-          <li>Идеально для фото</li>
-          <li>Вода на борт</li>
-        </ul>
-        <a href="#booking" class="btn btn-outline price-btn">Забронировать</a>
-      </div>
-
-      <!-- Прокат на день — одноместный -->
-      <div class="price-card">
-        <span class="price-ico">☀️</span>
-        <div class="price-name">Прокат на день · одноместный</div>
-        <div class="price-desc">Весь день на воде — выгоднее, чем по часам</div>
-        <div class="price-amt">
-          <span class="price-num">4 000</span>
-          <span class="price-cur">₽</span>
-          <span class="price-per">/ день</span>
-        </div>
-        <ul class="price-list">
-          <li>Одноместный каяк</li>
-          <li>Весь день в часы работы</li>
-          <li>Полный комплект снаряжения</li>
-          <li>Герметичный чехол</li>
-          <li>Вода на борт</li>
-        </ul>
-        <a href="#booking" class="btn btn-outline price-btn">Забронировать</a>
-      </div>
-
-      <!-- Прокат на день — двухместный -->
-      <div class="price-card">
-        <span class="price-ico">🌞</span>
-        <div class="price-name">Прокат на день · двухместный</div>
-        <div class="price-desc">Целый день приключений для двоих</div>
-        <div class="price-amt">
-          <span class="price-num">6 000</span>
-          <span class="price-cur">₽</span>
-          <span class="price-per">/ день</span>
-        </div>
-        <ul class="price-list">
-          <li>Двухместный каяк</li>
-          <li>Весь день в часы работы</li>
-          <li>2 комплекта снаряжения</li>
-          <li>Герметичный чехол</li>
-          <li>Средство от насекомых</li>
-        </ul>
-        <a href="#booking" class="btn btn-outline price-btn">Забронировать</a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ===== GALLERY ===== -->
-<section id="gallery">
-  <div class="container">
-    <div class="gallery-hd">
-      <div class="section-label centered">Наши фото</div>
-      <h2 class="section-title">Галерея <span>впечатлений</span></h2>
-    </div>
-    <div class="gallery-grid">
-      <div class="g-item">
-        <img src="photo/IMG_20250731_101432.webp" alt="Закат на Обском море с каяком" loading="lazy" decoding="async">
-      </div>
-      <div class="g-item">
-        <img src="photo/IMG_20250802_115216.webp" alt="Двухместный каяк на воде" loading="lazy" decoding="async">
-      </div>
-      <div class="g-item">
-        <img src="photo/IMG_20250810_150049.webp" alt="Каяк на пляже Звезда" loading="lazy" decoding="async">
-      </div>
-      <div class="g-item">
-        <img src="photo/IMG_20250730_204350.webp" alt="Прокат каяков" loading="lazy" decoding="async">
-      </div>
-      <div class="g-item">
-        <img src="photo/IMG_20250802_115811.webp" alt="Каяки на воде" loading="lazy" decoding="async">
-      </div>
-      <div class="g-item">
-        <img src="photo/IMG_20250822_174803.webp" alt="Обское море" loading="lazy" decoding="async">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== LOCATION ===== -->
-<section id="location">
-  <div class="container">
-    <div class="location-grid">
-
-      <div>
-        <div class="section-label">Как добраться</div>
-        <h2 class="section-title">Мы на <span>пляже Звезда</span></h2>
-        <p class="section-desc" style="margin-bottom:32px">
-          Находимся на Обском море, пляж Звезда. Парковка рядом.
-          Добраться можно на машине или автобусом из Новосибирска.
-        </p>
-
-        <div class="loc-card">
-          <span class="loc-ico">📍</span>
-          <div class="loc-body">
-            <strong>Адрес</strong>
-            <span>Обское море, пляж Звезда, Новосибирск</span>
-          </div>
-        </div>
-        <div class="loc-card">
-          <span class="loc-ico">🚗</span>
-          <div class="loc-body">
-            <strong>На автомобиле</strong>
-            <span>По трассе Р-254 в сторону Бердска. Бесплатная парковка у пляжа.</span>
-          </div>
-        </div>
-        <div class="loc-card">
-          <span class="loc-ico">🚌</span>
-          <div class="loc-body">
-            <strong>На автобусе</strong>
-            <span>Маршрутки до пляжа Звезда от ж/д вокзала Новосибирск-Главный. Ходят регулярно летом.</span>
-          </div>
-        </div>
-        <div class="loc-card">
-          <span class="loc-ico">⏰</span>
-          <div class="loc-body">
-            <strong>Режим работы</strong>
-            <span>Каждый день с 12:00 до 21:00 · Сезон: 1 июня — 31 августа 2026</span>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <div class="map-wrap">
-          <iframe
-            src="https://maps.google.com/maps?q=%D0%BF%D0%BB%D1%8F%D0%B6+%D0%97%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0+%D0%9E%D0%B1%D1%81%D0%BA%D0%BE%D0%B5+%D0%BC%D0%BE%D1%80%D0%B5+%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA&output=embed&hl=ru&z=14"
-            allowfullscreen="" loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            title="Местоположение Каяк.НСК — пляж Звезда">
-          </iframe>
-        </div>
-        <div class="map-links">
-          <a href="https://go.2gis.com/ypoQg" target="_blank" rel="noopener" class="map-link-btn">
-            🗺 Открыть в 2ГИС
-          </a>
-          <a href="https://yandex.ru/maps/-/CPDaVXmg" target="_blank" rel="noopener" class="map-link-btn">
-            🗺 Яндекс Карты
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ===== BOOKING ===== -->
-<section id="booking">
-  <div class="container">
-    <div class="booking-grid">
-
-      <!-- Info -->
-      <div>
-        <div class="section-label">Онлайн-запись</div>
-        <h2 class="section-title">Забронируй<br><span>прокат</span></h2>
-        <p class="section-desc">
-          Выбери удобное время в календаре — бронь фиксируется автоматически,
-          свободные слоты видны сразу.
-        </p>
-
-        <div class="booking-steps">
-          <div class="b-step">
-            <div class="step-n">1</div>
-            <div class="step-body">
-              <strong>Выбери снаряжение</strong>
-              <span>Одноместный или двухместный каяк, прокат на день или закатный тур — в списке услуг</span>
-            </div>
-          </div>
-          <div class="b-step">
-            <div class="step-n">2</div>
-            <div class="step-body">
-              <strong>Выбери дату и время</strong>
-              <span>Только свободные слоты — никаких накладок в расписании</span>
-            </div>
-          </div>
-          <div class="b-step">
-            <div class="step-n">3</div>
-            <div class="step-body">
-              <strong>Введи имя и телефон</strong>
-              <span>Готово! Подтверждение придёт автоматически — просто приходи в нужное время</span>
-            </div>
-          </div>
-        </div>
-
-        <div style="margin-top: 36px; padding: 20px 24px; background: var(--glass); border: 1px solid var(--border); border-radius: var(--radius-sm);">
-          <p style="font-family:'Montserrat',sans-serif; font-weight:600; font-size:13px; color:var(--white); margin-bottom:8px;">💡 Если виджет не загружается</p>
-          <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">Открой страницу записи напрямую — работает на любом устройстве.</p>
-          <a href="https://kayaknsk.setmore.com" target="_blank" rel="noopener" class="setmore-btn-direct">
-            📅 Открыть календарь записи
-          </a>
-        </div>
-      </div>
-
-      <!-- Setmore Widget -->
-      <div class="setmore-wrap">
-        <div class="setmore-header">
-          <div class="setmore-header-dot"></div>
-          <div class="setmore-header-text">📅 Выбери дату и время прямо здесь</div>
-        </div>
-        <iframe
-          class="setmore-iframe"
-          src="https://kayaknsk.setmore.com"
-          title="Онлайн-запись на прокат каяков — Каяк.НСК"
-          loading="lazy"
-          allow="payment"
-          sandbox="allow-scripts allow-forms allow-same-origin allow-popups allow-top-navigation"
-        ></iframe>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ===== CONTACT ===== -->
-<section id="contact">
-  <div class="container">
-    <div class="contact-hd">
-      <div class="section-label centered">Контакты</div>
-      <h2 class="section-title">Остались <span>вопросы?</span></h2>
-      <p class="section-desc" style="margin:0 auto">
-        Пишите в Telegram или Instagram — ответим быстро!
-      </p>
-    </div>
-    <div class="contact-grid">
-      <a href="https://t.me/kayak_nsk" target="_blank" rel="noopener" class="c-card">
-        <span class="c-ico">✈️</span>
-        <div class="c-name">Telegram</div>
-        <div class="c-val">@kayak_nsk</div>
-      </a>
-      <a href="https://www.instagram.com/kayak_nsk/" target="_blank" rel="noopener" class="c-card">
-        <span class="c-ico">📸</span>
-        <div class="c-name">Instagram</div>
-        <div class="c-val">@kayak_nsk</div>
-      </a>
-      <a href="https://max.ru/join/y_klmLmiMfIMyzRGExTBJ_gabAJa_MGRPUdF9w2i4Mw" target="_blank" rel="noopener" class="c-card">
-        <span class="c-ico">💬</span>
-        <div class="c-name">MAX</div>
-        <div class="c-val">Каяк.НСК</div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ===== FOOTER ===== -->
-<footer>
-  <div class="container">
-    <div class="footer-inner">
-      <div class="footer-logo">Каяк<span>.НСК</span></div>
-      <div class="footer-season">
-        <div class="s-dot"></div>
-        Сезон 2026 · 1 июня — 31 августа
-      </div>
-      <div class="footer-copy">© 2026 Каяк.НСК · Новосибирск, Обское море</div>
-    </div>
-  </div>
-</footer>
-
-<!-- modal removed — booking via Setmore widget -->
-
-<script>
-// ===== CONFIG =====
-const CFG = {
-    tgUsername: 'kayak_nsk',
-    // Когда подключишь Google Apps Script — вставь URL ниже:
-    endpoint: 'https://script.google.com/macros/s/AKfycbwFDq5NXn9l18HYC3W7Rwp3hTxAJ7EnkumgDb1l1kG1J2f5F4LwHsOCVBJDAU92HPm4WA/exec',
-};
-
-// ===== NAVBAR SCROLL =====
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 60);
-}, { passive: true });
-
-// ===== HERO SLIDESHOW =====
-(function () {
-    const slides = document.querySelectorAll('.hero-slide');
-    // Отложенная загрузка фоновых фото (первый слайд уже подгружен inline)
-    function loadBgs() {
-        slides.forEach(function (s) {
-            if (s.dataset.bg) {
-                s.style.backgroundImage = "url('" + s.dataset.bg + "')";
-                s.removeAttribute('data-bg');
-            }
-        });
-    }
-    if (document.readyState === 'complete') { loadBgs(); }
-    else { window.addEventListener('load', loadBgs); }
-
-    let idx = 0;
-    setInterval(function () {
-        slides[idx].classList.remove('active');
-        idx = (idx + 1) % slides.length;
-        slides[idx].classList.add('active');
-    }, 5000);
-})();
-
-// ===== MOBILE MENU =====
-function toggleMenu() {
-    document.getElementById('mobileNav').classList.toggle('open');
-}
-
-// booking form removed — handled by Setmore widget
-
-// ===== SMOOTH SCROLL =====
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', function (e) {
-        const tgt = document.querySelector(this.getAttribute('href'));
-        if (tgt) { e.preventDefault(); tgt.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-    });
-});
-</script>
+  </footer>
 </body>
 </html>
