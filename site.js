@@ -1,53 +1,76 @@
-const viewer = document.querySelector(".photo-viewer");
-const galleries = new Map();
-let activeGallery = [];
-let currentPhoto = 0;
-let opener;
+const STORAGE_KEY = "wt-theme";
+const themeToggle = document.querySelector("[data-theme-toggle]");
+const themeLogos = document.querySelectorAll(".theme-logo");
+const themeMeta = document.querySelector('meta[name="theme-color"]');
 
-function showPhoto(index) {
-  currentPhoto = (index + activeGallery.length) % activeGallery.length;
-  const photo = activeGallery[currentPhoto];
-  const image = viewer.querySelector(".viewer-stage img");
-  image.src = photo.href;
-  image.alt = photo.querySelector("img").alt;
-  viewer.querySelector(".viewer-count").value = `${currentPhoto + 1} из ${activeGallery.length}`;
+function getTheme() {
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
-function setupViewer() {
-  for (const shot of document.querySelectorAll("[data-gallery]")) {
-    const name = shot.dataset.gallery;
-    if (!galleries.has(name)) galleries.set(name, []);
-    galleries.get(name).push(shot);
+function applyTheme(theme, persist = false) {
+  const next = theme === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = next;
 
-    shot.addEventListener("click", (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-      event.preventDefault();
-      activeGallery = galleries.get(name);
-      opener = shot;
-      viewer.querySelector("#photo-viewer-title").textContent =
-        name === "winter" ? "Зимние фотографии" : "Летние фотографии";
-      showPhoto(activeGallery.indexOf(shot));
-      viewer.showModal();
-    });
+  if (themeMeta) {
+    themeMeta.setAttribute("content", next === "dark" ? "#161714" : "#FAF7F0");
   }
 
-  viewer.querySelector(".viewer-close").addEventListener("click", () => viewer.close());
-  viewer.querySelector(".viewer-prev").addEventListener("click", () => showPhoto(currentPhoto - 1));
-  viewer.querySelector(".viewer-next").addEventListener("click", () => showPhoto(currentPhoto + 1));
-  viewer.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      showPhoto(currentPhoto - 1);
+  for (const logo of themeLogos) {
+    logo.src = next === "dark" ? "assets/logo-dark.svg" : "assets/logo-light.svg";
+  }
+
+  if (themeToggle) {
+    const isDark = next === "dark";
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+    themeToggle.setAttribute(
+      "aria-label",
+      isDark
+        ? "Переключить оформление: сейчас графитовая тема"
+        : "Переключить оформление: сейчас светлая тема"
+    );
+  }
+
+  if (persist) {
+    try {
+      localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // Игнорируем отказ localStorage в приватном режиме.
     }
-    if (event.key === "ArrowRight") {
-      event.preventDefault();
-      showPhoto(currentPhoto + 1);
-    }
-  });
-  viewer.addEventListener("close", () => {
-    viewer.querySelector(".viewer-stage img").removeAttribute("src");
-    opener?.focus();
+  }
+}
+
+applyTheme(getTheme(), false);
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    applyTheme(getTheme() === "dark" ? "light" : "dark", true);
   });
 }
 
-if (viewer && typeof viewer.showModal === "function") setupViewer();
+const departureList = document.querySelector("#departure-list");
+const departureNote = document.querySelector("#departure-note");
+const departureEmpty = document.querySelector("#departure-empty");
+
+if (departureList && departureNote && departureEmpty) {
+  // Календарный день проверяется по часовому поясу Новосибирска.
+  const today = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Asia/Novosibirsk",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+
+  const departureDates = departureList.querySelectorAll(".departure-date");
+  let upcomingCount = 0;
+
+  for (const date of departureDates) {
+    const isPast = date.dateTime < today;
+    const card = date.closest(".departure");
+    if (card) card.hidden = isPast;
+    if (!isPast) upcomingCount += 1;
+  }
+
+  departureList.hidden = upcomingCount === 0;
+  departureNote.hidden = upcomingCount === 0;
+  departureEmpty.hidden = upcomingCount > 0;
+}
