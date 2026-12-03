@@ -41,6 +41,10 @@ function applyTheme(theme, persist = false) {
 
 applyTheme(getTheme(), false);
 
+// Предзагружаем парный логотип, чтобы при смене темы надпись переключалась без задержки.
+const preloadLogo = new Image();
+preloadLogo.src = getTheme() === "dark" ? "assets/logo-light.svg" : "assets/logo-dark.svg";
+
 if (themeToggle) {
   themeToggle.addEventListener("click", () => {
     applyTheme(getTheme() === "dark" ? "light" : "dark", true);
